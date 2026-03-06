@@ -1,0 +1,72 @@
+# 1-5: Начало работы
+mkdir my-git-project && cd my-git-project
+git init
+echo "Файл 1 - первая строка" > file1.txt
+echo "Файл 2 - первая строка" > file2.txt
+echo "Файл 3 - первая строка" > file3.txt
+git add file1.txt file2.txt
+git commit -m "Add file1 and file2"
+git add file3.txt
+git commit -m "Add file3"
+echo "Файл 1 - вторая строка" >> file1.txt
+git add file1.txt
+git commit -m "Add second line to file1"
+
+# 6-9: Первая ветка
+git checkout -b feature-branch-1
+echo "Файл 1 - полностью изменен в ветке feature-branch-1" > file1.txt
+git add file1.txt
+git commit -m "Completely change file1 in feature branch"
+git checkout main
+git merge feature-branch-1
+
+# 10-17: Вторая ветка с конфликтом
+echo "Файл 2 - вторая строка" >> file2.txt
+git add file2.txt
+git commit -m "Add second line to file2"
+git checkout -b feature-branch-2
+echo "Файл 2 - полностью изменен в ветке feature-branch-2" > file2.txt
+git add file2.txt
+git commit -m "Completely change file2 in feature branch"
+git checkout main
+echo "Файл 2 - полностью изменен в основной ветке" > file2.txt
+git add file2.txt
+git commit -m "Completely change file2 in main branch"
+git merge feature-branch-2
+# Возникнет конфликт - решаем:
+git checkout --ours file2.txt
+git add file2.txt
+git commit -m "Merge feature-branch-2, resolve conflict by keeping main version"
+
+# 18: Отправка на GitHub
+git remote add origin https://github.com/Kilulu1/-_git.git
+git branch -M main
+git push -u origin main
+
+# 19-21: Третья ветка
+git checkout -b feature-branch-3
+echo "Файл 3 - изменение в ветке feature-branch-3" > file3.txt
+git add file3.txt
+git commit -m "Change file3 in feature-branch-3"
+git push -u origin feature-branch-3
+
+# 22-26: Клонирование и работа с клоном
+cd ..
+git clone my-git-project my-git-project-clone
+cd my-git-project-clone
+git fetch origin feature-branch-3
+git checkout feature-branch-3
+git merge main
+git checkout main
+git merge feature-branch-3
+git push origin main
+
+# 27-32: Возврат в оригинал и синхронизация
+cd ../my-git-project
+echo "Файл 2 - новое локальное изменение" >> file2.txt
+git add file2.txt
+git commit -m "Local change to file2"
+git push # Должно не получиться!
+git fetch origin
+git merge origin/main
+git log --oneline --graph --all --decorate
